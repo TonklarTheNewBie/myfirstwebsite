@@ -1,0 +1,221 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'Georgia';
+  src: url('https://fonts.cdnfonts.com/css/georgia') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lao_Somvang';
+  src: url('./fonts/Lao_SomVang.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Lao_Somvang', 'Georgia', sans-serif;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(12, 19, 33, 0.85) 0%, rgba(42, 82, 152, 0.85) 50%, rgba(126, 139, 163, 0.85) 100%), 
+              url('https://i.pinimg.com/736x/a0/ff/cd/a0ffcd3f90eb363b14505b344f6648f2.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+body::after {
+  content: 'ຍິນດີຕ້ອນຮັບສູ່\AVolleyball WEBSITE';
+  white-space: pre-wrap;
+  position: fixed;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40%;
+  color: white;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.Box {
+  width: 100%;
+  max-width: 480px;
+  background-color: white;
+  padding: 60px 50px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 10;
+  margin-left: auto;
+  margin-right: 5%;
+}
+
+h2 {
+  color: #1a1a1a;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+form > text,
+label {
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+  font-family: inherit;
+  margin-top: 8px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: #2a5298;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+input::placeholder {
+  color: #999;
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 0 15px;
+  cursor: pointer;
+  accent-color: #2a5298;
+  vertical-align: middle;
+}
+
+input[type="radio"]:first-of-type {
+  margin-left: 0;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a5298' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  padding-right: 40px;
+}
+
+input[type="submit"] {
+  width: 100%;
+  padding: 16px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  font-family: inherit;
+}
+
+input[type="submit"]:hover {
+  background: #333;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  body::before {
+    width: 40%;
+  }
+  
+  body::after {
+    font-size: 32px;
+    width: 35%;
+  }
+  
+  .Box {
+    max-width: 450px;
+    margin-right: 3%;
+  }
+}
+
+@media (max-width: 768px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+  
+  .Box {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px 35px;
+  }
+  
+  h2 {
+    font-size: 24px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .Box {
+    padding: 30px 25px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  input[type="radio"] {
+    display: block;
+    margin: 10px 0;
+  }
+}

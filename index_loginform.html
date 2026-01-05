@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Volleyball</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="Box">
+    <h2>ກະລຸນາປ້ອນຂໍ້ມູນຂອງທ່ານກ່ອນເຂົ້າຊົມ</h2>
+
+    <form id="login_Form">
+        ຊື່:
+        <input type="text" id="name" required>
+
+        ອາຍຸ:
+        <input type="number" id="age" required>
+
+        ເພດ:<br>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female" required> Female
+        <input type="radio" name="gender" value="LGBTQ+"required> LGBTQ+
+        <br>
+        <br>
+        ຕຳແໜ່ງທີ່ທ່ານຫຼິ້ນ:
+        <select id="Position" required>
+            <option value="">-- Select Position --</option>
+            <option value="Spiker">Spiker</option>
+            <option value="Setter">Setter</option>
+            <option value="Libero">Libero</option>
+            <option value="Middle Blocker">Middle Blocker</option>
+            <option value="Opposite Hitter">Opposite Hitter</option>
+            <option value="Coach">Coach</option>
+        </select>
+
+        <input type="submit" value="ເຂົ້າສູ່ເວັບໄຊ">
+    </form>
+</div>
+
+<script>
+const form = document.getElementById('login_Form');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const userData = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        position: document.getElementById('Position').value
+    };
+
+    localStorage.setItem('volleyballUser', JSON.stringify(userData));
+    window.location.href = 'main_html.html';
+});
+</script>
+
+</body>
+</html>
